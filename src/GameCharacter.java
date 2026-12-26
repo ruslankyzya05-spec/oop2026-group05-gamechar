@@ -28,4 +28,21 @@ public class GameCharacter {
         public void setMaxHealth(int maxHealth) {
                 if(maxHealth>0 && maxHealth>=health) this.maxHealth=maxHealth;
         }
+        private boolean isValidAmount(int amount) {
+                return amount>0;
+        }
+        public boolean heal(int amount){
+                if (!isValidAmount(amount) || amount > maxHealth-health || health==0){
+                        return false;
+                }
+                health+=amount;
+                return true;
+        }
+        private boolean takeDamage(int amount){
+                if(!isValidAmount(amount)|| health==0){
+                        return false;
+                }
+                health=Math.max(0,health-amount);
+                return true;
+        }
 }
